@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>现代简约风格企业文化墙设计提示词生成器</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #333333;
+      --primary-light: #666666;
+      --primary-dark: #000000;
+      --accent: #999999;
+      --success: #666666;
+      --warning: #808080;
+      --danger: #555555;
+      --bg-dark: #F5F5F5;
+      --bg-card: #FAFAFA;
+      --bg-item: #FCFCFC;
+      --text-primary: #2D2D2D;
+      --text-secondary: #777777;
+      --border: rgba(51, 51, 51, 0.1);
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", "Microsoft YaHei", "思源黑体", sans-serif;
+      background: linear-gradient(135deg, #F5F5F5 0%, #FCFCFC 50%, #F5F5F5 100%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      padding: 20px 0 100px;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 20% 50%, rgba(51, 51, 51, 0.02) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .header {
+      text-align: center;
+      padding: 48px 20px 32px;
+    }
+
+    .header h1 {
+      font-size: clamp(24px, 6vw, 36px);
+      font-weight: 300;
+      margin-bottom: 12px;
+      color: #2D2D2D;
+      letter-spacing: 0px;
+    }
+
+    .header .subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      font-weight: 400;
+    }
+
+    .header .feature-badge {
+      display: inline-block;
+      background: rgba(51, 51, 51, 0.08);
+      border: 1px solid rgba(51, 51, 51, 0.15);
+      color: #333333;
+      padding: 6px 12px;
+      border-radius: 2px;
+      font-size: 12px;
+      margin-top: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 500;
+    }
+
+    .input-section {
+      max-width: 920px;
+      margin: 0 auto 32px;
+      padding: 0 20px;
+    }
+
+    .input-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 0px;
+      padding: 28px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .input-wrap:hover {
+      border-color: rgba(51, 51, 51, 0.15);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .input-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-control {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .input-box,
+    .input-textarea {
+      padding: 13px 16px;
+      font-size: 15px;
+      border-radius: 0px;
+      border: 1px solid var(--border);
+      background: rgba(245, 245, 245, 0.5);
+      color: var(--text-primary);
+      font-family: inherit;
+      transition: all 0.3s ease;
+    }
+
+    .input-box:focus,
+    .input-textarea:focus {
+      outline: none;
+      border-color: rgba(51, 51, 51, 0.3);
+      background: rgba(252, 252, 252, 1);
+      box-shadow: 0 0 0 2px rgba(51, 51, 51, 0.05);
+    }
+
+    .input-textarea {
+      min-height: 120px;
+      resize: vertical;
+      max-height: 300px;
+      line-height: 1.6;
+    }
+
+    .char-count {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-align: right;
+      margin-top: 4px;
+    }
+
+    .button-group {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .button-group {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn {
+      padding: 14px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      border-radius: 0px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary {
+      background: #333333;
+      color: white;
+      width: 100%;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #1A1A1A;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: rgba(51, 51, 51, 0.1);
+      color: #333333;
+      border: 1px solid rgba(51, 51, 51, 0.2);
+      padding: 12px 16px;
+      font-size: 14px;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(51, 51, 51, 0.15);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(45, 45, 45, 0.3);
+      border-top-color: #2D2D2D;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .result-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding: 0 4px;
+    }
+
+    .result-title {
+      font-size: 20px;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #333333;
+    }
+
+    .result-count {
+      background: rgba(51, 51, 51, 0.08);
+      border: 1px solid rgba(51, 51, 51, 0.15);
+      color: #333333;
+      padding: 6px 16px;
+      border-radius: 2px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .result-item {
+      background: var(--bg-item);
+      border: 1px solid var(--border);
+      border-radius: 0px;
+      padding: 20px;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .result-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #333333;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .result-item:hover {
+      border-color: rgba(51, 51, 51, 0.2);
+      background: rgba(252, 252, 252, 1);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .result-item:hover::before {
+      opacity: 1;
+    }
+
+    .result-number {
+      font-size: 11px;
+      font-weight: 700;
+      color: #666666;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .result-text {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--text-primary);
+      word-break: break-word;
+      overflow-wrap: break-word;
+      min-height: 140px;
+      padding: 14px;
+      background: rgba(245, 245, 245, 0.3);
+      border-radius: 0px;
+      cursor: text;
+      user-select: text;
+      transition: all 0.3s;
+    }
+
+    .result-text:hover {
+      background: rgba(51, 51, 51, 0.03);
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 8px;
+      justify-self: end;
+      margin-top: 8px;
+    }
+
+    .btn-copy,
+    .btn-delete {
+      flex: 1;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid rgba(51, 51, 51, 0.2);
+      background: rgba(51, 51, 51, 0.08);
+      color: #333333;
+      border-radius: 0px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-family: inherit;
+    }
+
+    .btn-copy:hover {
+      background: rgba(51, 51, 51, 0.15);
+      border-color: rgba(51, 51, 51, 0.3);
+    }
+
+    .btn-copy.copied {
+      background: rgba(102, 102, 102, 0.15);
+      color: #666666;
+      border-color: rgba(102, 102, 102, 0.3);
+    }
+
+    .btn-delete {
+      background: rgba(85, 85, 85, 0.08);
+      color: #555555;
+      border-color: rgba(85, 85, 85, 0.15);
+    }
+
+    .btn-delete:hover {
+      background: rgba(85, 85, 85, 0.15);
+      border-color: rgba(85, 85, 85, 0.3);
+    }
+
+    .batch-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-batch {
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 0px;
+      border: 1px solid rgba(51, 51, 51, 0.2);
+      background: rgba(51, 51, 51, 0.08);
+      color: #333333;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-family: inherit;
+    }
+
+    .btn-batch:hover {
+      background: rgba(51, 51, 51, 0.15);
+      border-color: rgba(51, 51, 51, 0.3);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--bg-item);
+      color: var(--text-primary);
+      padding: 14px 20px;
+      border-radius: 0px;
+      border: 1px solid rgba(51, 51, 51, 0.2);
+      border-left: 2px solid #333333;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      animation: slideIn 0.3s ease-out;
+      z-index: 1000;
+      max-width: 400px;
+    }
+
+    .toast.error {
+      border-left-color: #555555;
+      border-color: rgba(85, 85, 85, 0.2);
+    }
+
+    .toast.warning {
+      border-left-color: #808080;
+      border-color: rgba(128, 128, 128, 0.2);
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(420px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideOut {
+      to {
+        transform: translateX(420px);
+        opacity: 0;
+      }
+    }
+
+    .toast.hide {
+      animation: slideOut 0.3s ease-out forwards;
+    }
+
+    #copyBuffer {
+      position: absolute;
+      left: -9999px;
+      top: -9999px;
+    }
+
+    @media (max-width: 640px) {
+      .result-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .toast {
+        right: 12px;
+        left: 12px;
+        bottom: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <textarea id="copyBuffer"></textarea>
+
+  <div class="header">
+    <h1>现代简约 | 企业文化墙设计提示词生成器</h1>
+    <p class="subtitle">融合极简美学、几何构成、克制色彩与高品质材质的专业商务文化墙设计</p>
+    <div class="feature-badge">✓ 20组独特方案 | 专业级提示词</div>
+  </div>
+
+  <div class="input-section">
+    <div class="input-wrap">
+      <div class="input-group">
+        <div class="form-control">
+          <label class="form-label" for="industryInput">企业行业</label>
+          <input
+            id="industryInput"
+            class="input-box"
+            type="text"
+            placeholder="例如：金融科技、创意设计、国际企业、房地产、咨询管理公司"
+            maxlength="100"
+          />
+        </div>
+
+        <div class="form-control">
+          <label class="form-label" for="themeInput">文化墙主题</label>
+          <input
+            id="themeInput"
+            class="input-box"
+            type="text"
+            placeholder="例如：品牌承诺、核心价值、企业文化、卓越品质"
+            maxlength="100"
+          />
+        </div>
+      </div>
+
+      <div class="form-control">
+        <label class="form-label" for="contentInput">内文内容</label>
+        <textarea
+          id="contentInput"
+          class="input-textarea"
+          placeholder="输入文化墙内容（使命、愿景、价值观、理念、口号等，将完整保留在提示词中）"
+          maxlength="500"
+        ></textarea>
+        <div class="char-count">
+          <span id="charCount">0</span> / 500 字符
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button id="generateBtn" class="btn btn-primary" onclick="app.generate()">
+          <span>⟿</span> 生成20组提示词
+        </button>
+        <button id="clearBtn" class="btn btn-secondary" onclick="app.clear()" style="display:none;">
+          清除
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="result-section">
+    <div id="resultWrap"></div>
+  </div>
+
+  <script>
+    // ===== 现代简约风格企业文化墙设计配置（完整版） =====
+    const designConfigs = {
+      layoutStyles: [
+        "采用极简竖向分段布局，上方为品牌标识与公司名称的精准突出展现，中部为核心理念与价值观的清晰阐述表达，下方为补充信息与企业承诺，通过负空间与留白强调内容的重要性与商务气息",
+        "横向分割克制布局，左侧为品牌视觉识别与几何元素的精确表现，右侧为文字信息与理念说明的专业呈现，左右的均衡组合强调设计的理性与高级",
+        "中心焦点极简布局，品牌标识与名称居中精准突出，周围采用极简装饰元素与充分的留白空间，强调品牌的独立性与视觉焦点",
+        "严格网格式精确布局，内容按照严格的几何网格与模块化系统排列，强调秩序感、理性与企业的专业品质",
+        "纵向递进最小化布局，信息从上到下逐级展开与递进，采用精确的间距与尺度变化创造视觉层次与专业深度",
+        "极简单线条分割布局，用细致的线条精确分割不同内容区域，强调设计的克制、纯净与商务气息",
+        "非对称均衡布局，打破传统对称原则，通过精确的尺度与留白实现视觉平衡与现代感",
+        "几何形状精确组织布局，用矩形、线条等基础几何元素精确组织内容，展现理性的设计理念",
+        "留白主导极简布局，内容占比最小化处理，强调空间的呼吸感、高级感与设计的克制美学",
+        "分层深度精确布局，通过层级、深度与色彩变化创造视觉纵深与专业的商务气息",
+        "对比式简约布局，通过大小、色彩、质感的精确对比突出主要内容与品牌信息",
+        "流动线条引导布局，用极简的线条创造有序的视觉流动与精确的视觉指向",
+        "模块化精确布局，独立的内容模块按照精确的间距与比例排列，体现功能主义的设计理念",
+        "对角线秩序布局，用对角线创造秩序中的动势与现代感，避免呆板单调",
+        "双线框架极简布局，用极致简洁的框线围绕核心内容，强调品牌的身份与地位",
+        "上重下轻信息布局，重点内容与品牌信息居上，辅助说明与补充内容居下，体现信息的清晰层级",
+        "混合网格灵活布局，不同大小的网格模块有机组合，在秩序中保持灵活与创意",
+        "流线型现代布局，用柔和的曲线与直线的组合增添现代感，避免过度的几何刚硬",
+        "居中聚焦布局，所有内容向中心品牌标识聚集，强调品牌的核心地位与商务权威",
+        "分散均衡精确布局，元素按照精确的比例与间距均匀分散，整体保持视觉平衡与高级感"
+      ],
+
+      modernElements: [
+        "运用极简几何形状与精细线条，强调设计的理性逻辑与克制美学的专业表现",
+        "采用最小化装饰元素的极致处理，保留必要的视觉信息与品牌识别的核心要素",
+        "使用负空间作为关键的设计元素，强调高级感、呼吸感与商务气息的完整表现",
+        "融合现代色块与纯净背景，创造精确的视觉对比与商务焦点的突出",
+        "运用纯净的矩形与正方形框架，体现秩序感、逻辑与企业的专业品质",
+        "采用细致线条与精细笔触，增添设计的精确感与高级品质的表现",
+        "使用渐变与微妙过度技巧，创造视觉的深度、层次与质感的表现",
+        "融合材质纹理的精妙表现，展现质感、肌理与高级品质的统一",
+        "运用数字与符号元素的理性组织，强调信息的清晰传达与商务严谨",
+        "采用对称与非对称的精确平衡，创造动态稳定感与设计的张力",
+        "使用分割线与精确间隔，组织内容的清晰结构与视觉秩序",
+        "融合光影效果的精妙表现，增强设计的立体感与商务气息",
+        "运用比例与尺度的精确变化，创造视觉的张力与商务的权重感",
+        "采用最小化装饰框架的设计，强调内容的独立性与品牌的地位",
+        "使用留白创造品质感的核心手法，强调内容的重要性与设计的高级感",
+        "融合现代印刷工艺的质感表现，体现专业的视觉表达与商务品质",
+        "运用精确的间距与对齐系统，强调设计的严谨性与企业的专业形象",
+        "采用单色或双色的克制表现，保持视觉的纯净与商务的专注",
+        "使用极简图形符号的理性设计，提升信息的识别度与传达效率",
+        "融合现代美学原理的深度应用，展现国际化品味与企业的高端格调"
+      ],
+
+      colorPalettes: [
+        "采用纯白与深灰的经典极简配色，展现极致的简约高级与商务专业气息",
+        "以黑色为权威基础，配合多层次灰色，营造沉静、理性与企业的权威感",
+        "运用完整的灰度系列，从浅灰到深灰的精确过渡与层次表现",
+        "采用白色背景加深灰文字的标准配置，强调内容的清晰度与信息的可读性",
+        "以浅灰为主调，配合深灰与纯黑的精确点缀与视觉强调",
+        "运用高级灰色系的多层次搭配，展现时尚、现代与商务的完美融合",
+        "采用纯黑与纯白的极致对比，强调设计的力量与商务的明确立场",
+        "以中性灰为基调，配合少量强调色的极少主义设计",
+        "运用暖灰色系的微妙应用，增添温和的高级感与人文气息",
+        "采用冷灰色系的理性表现，强调设计的逻辑性与企业的专业形象",
+        "以象牙白为精致基础，配合深灰与黑色的精准应用",
+        "运用灰色调的单色表现系统，展现极致的简约与纯净",
+        "采用多层次灰度的精确搭配，创造视觉的深度与设计的高级感",
+        "以浅色为主调，深色作为强调与视觉焦点的精确控制",
+        "运用对比灰度的精妙设计，突出重点信息与品牌的核心价值",
+        "采用质感灰色系，强调材质与品质的视觉表现",
+        "以空气感白色为基础，配合理性冷静的灰色系统",
+        "运用微妙的灰色变化，展现设计的精细度与企业的品味",
+        "采用商务灰色标准系统，展现企业形象与国际化品质",
+        "以中间灰色为主，配合纯白与纯黑的精确点缀与对比"
+      ],
+
+      materialsAndCrafts: [
+        "使用高端艺术涂料工艺，展现精致的肌理与高级感的完整质感表现",
+        "采用微水泥专业铺装，营造现代与原始质感的完美融合",
+        "运用环保乳胶漆精工涂装，强调健康、可持续与商务品质的理念",
+        "使用哑光烤漆板材料，展现高端质感与精致品质的视觉表现",
+        "采用拉丝不锈钢框架，强调现代工业美学与商务气息的统一",
+        "运用长虹玻璃装饰，创造透光与隐私的平衡与现代感",
+        "使用高端木饰面，融合温暖与现代的材质组合与品质表达",
+        "采用天然岩板装饰，展现天然、精致与永恒的材质价值",
+        "运用透光云石工艺，创造光影与材质的互动与视觉表现",
+        "使用防火板材工艺，兼具美观性与实用性的专业表现",
+        "采用精致水泥纹理，强调工业与极简的完美融合",
+        "运用金属框架系统，强调结构感、线条感与设计的严谨",
+        "使用高端抛光石材，展现光感与质感的完美统一",
+        "采用磨砂玻璃处理，营造隐晦、精致与高级的视觉表现",
+        "运用原色木材铺装，展现自然与现代的完美对话",
+        "使用复合板材工艺，展现材质的多元与和谐的组合",
+        "采用铝合金框架系统，体现轻盈、坚固与现代美学",
+        "运用高端软木背景，增添温暖、舒适与人性化的感受",
+        "使用专业涂装工艺，展现色彩与质感的完美统一",
+        "采用多层复合材料，强调设计的复杂美学与高端品质"
+      ],
+
+      lightingDesigns: [
+        "采用极简线性灯光系统设计，强调光线的纯净、秩序与商务气息的完整表现",
+        "运用精致的隐藏式背光照明，营造神秘、深度与高级感的视觉表现",
+        "使用精准的定向聚焦灯光，突出重要信息与品牌焦点的视觉强调",
+        "采用冷色温LED照明标准，强调理性、专业与商务品质的明确表达",
+        "运用均匀漫反射光设计，营造舒适、均匀与高级的光效表现",
+        "使用精致的分层照明系统，展现内容的纵深感与视觉层次的和谐",
+        "采用无闪烁LED灯光标准，保护视觉健康同时彰显品质与气息",
+        "运用精确的侧光照射设计，强调材质纹理、肌理与质感表现",
+        "使用极简线性灯条勾勒，强调几何、结构与设计的严谨表现",
+        "采用柔和均衡照明方案，营造高级感、温度与专业气息的完整",
+        "运用色温可精确调节的照明系统，适应不同场景的专业需求",
+        "使用反射光与直接光的精确组合，创造视觉的深度与品质表现",
+        "采用极简点光源设计，强调精确的照亮与视觉焦点的突出",
+        "运用光线分割空间的设计技巧，强调商务的秩序感与设计的严谨",
+        "使用防眩光专业设计，保护视觉健康同时突出内容与信息",
+        "采用背景灯加主体照明的专业组合，形成完整的品质表现",
+        "运用光影投射专业技术，增强视觉的艺术性与商务气息",
+        "使用灵活的轨道灯系统，精确照射不同的内容区域",
+        "采用自然光精确模拟技术，营造舒适的观看体验与品质感",
+        "运用光学设计精准原理，展现专业的照明品质与高级气息"
+      ],
+
+      typography: [
+        "品牌名称采用细致无衬线字体，占据视觉焦点，彰显现代与专业的权威表达",
+        "核心理念用简洁字体强调，体现企业的理性与品质的完整展现",
+        "标题与正文字号比例为7:2，层级关系明确而精准的信息传达",
+        "品牌名称置于极简框线或空间内，强调身份与高级感的视觉突出",
+        "采用国际通用字体，强调全球化、专业性与商务气息",
+        "标题加冷色或中性色彩强调，提升视觉的理性感与品质感",
+        "正文采用左对齐排版，营造清晰的阅读秩序与视觉流动",
+        "关键信息用适度加粗与色彩突出，提升信息层级与记忆点",
+        "采用极简排版风格，强调空间与留白的美学与高级感",
+        "标题与副标题用不同字重与大小区分，强调层级与逻辑关系",
+        "使用精确的字距与行距控制，营造视觉的秩序感与专业气息",
+        "采用分块式文字排列，信息清晰独立展示与逻辑递进",
+        "标题加极简线条或框线强调，明确视觉焦点与品牌地位",
+        "正文行间距精准控制，约1.7倍字号，营造专业感与可读性",
+        "采用全部大写或小写设计，强调设计的个性与视觉特色",
+        "企业承诺用特定字体标注，凸显品牌承诺与价值观的传达",
+        "品牌名称与核心理念上下呼应，形成视觉整体与记忆焦点",
+        "采用数字与中文的精确混排，强调信息的清晰与现代表达",
+        "文字配合极简装饰，展现设计的克制与品质的完美融合",
+        "标题用专业的排版强调权威与品味的完美统一与高级表现"
+      ]
+    };
+
+    // ===== 复制管理器 =====
+    const copyManager = {
+      async useClipboardAPI(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (err) {
+          console.warn('Clipboard API failed:', err);
+          return false;
+        }
+      },
+
+      useExecCommand(text) {
+        try {
+          const textarea = document.getElementById('copyBuffer');
+          textarea.value = text;
+          textarea.select();
+          textarea.setSelectionRange(0, text.length);
+          const success = document.execCommand('copy');
+          textarea.value = '';
+          return success;
+        } catch (err) {
+          console.warn('ExecCommand failed:', err);
+          return false;
+        }
+      },
+
+      showManualCopy(text) {
+        const textarea = document.getElementById('copyBuffer');
+        textarea.value = text;
+        textarea.select();
+        textarea.setSelectionRange(0, text.length);
+        
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(textarea);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        
+        return true;
+      },
+
+      async copy(text) {
+        const apiSuccess = await this.useClipboardAPI(text);
+        if (apiSuccess) {
+          return { success: true, method: 'clipboard-api' };
+        }
+
+        const execSuccess = this.useExecCommand(text);
+        if (execSuccess) {
+          return { success: true, method: 'exec-command' };
+        }
+
+        this.showManualCopy(text);
+        return { success: false, method: 'manual', needsHelp: true };
+      }
+    };
+
+    // ===== 应用主程序 =====
+    const app = {
+      prompts: [],
+
+      validate() {
+        const industry = this.trim('industryInput');
+        const theme = this.trim('themeInput');
+        const content = this.trim('contentInput');
+
+        if (!industry) {
+          this.toast('请输入企业行业', 'error');
+          return false;
+        }
+        if (!theme) {
+          this.toast('请输入文化墙主题', 'error');
+          return false;
+        }
+        if (!content) {
+          this.toast('请输入内文内容', 'error');
+          return false;
+        }
+        return true;
+      },
+
+      generate() {
+        if (!this.validate()) return;
+
+        const btn = document.getElementById('generateBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> 生成中...';
+
+        setTimeout(() => {
+          const industry = this.trim('industryInput');
+          const theme = this.trim('themeInput');
+          const content = this.trim('contentInput');
+
+          this.prompts = this.buildPrompts(industry, theme, content);
+          this.render();
+
+          btn.disabled = false;
+          btn.innerHTML = '<span>⟿</span> 生成20组提示词';
+          document.getElementById('clearBtn').style.display = 'inline-flex';
+
+          this.toast('✓ 已成功生成20组专业级提示词');
+        }, 400);
+      },
+
+      buildPrompts(industry, theme, content) {
+        const prompts = [];
+
+        for (let i = 0; i < 20; i++) {
+          const layout = designConfigs.layoutStyles[i % designConfigs.layoutStyles.length];
+          const elements = designConfigs.modernElements[i % designConfigs.modernElements.length];
+          const color = designConfigs.colorPalettes[i % designConfigs.colorPalettes.length];
+          const materials = designConfigs.materialsAndCrafts[i % designConfigs.materialsAndCrafts.length];
+          const lighting = designConfigs.lightingDesigns[i % designConfigs.lightingDesigns.length];
+          const typography = designConfigs.typography[i % designConfigs.typography.length];
+
+          const prompt = `现代化企业大堂、前厅或办公会议空间等商务环境中，${industry}的${theme}现代简约风格企业文化墙，${layout}。${elements}。色彩采用${color}。${materials}。灯光设计：${lighting}。文字排版与视觉层级设计：${typography}。内文内容为：${content}。整体设计强调板商美学、功能主义、几何秩序与克制色彩的完美融合，融合纯净高级的视觉表现，展现企业的专业品质与现代格调。方正规则的平面墙体，位于真实商务的室内空间的视觉中心。正视角拍摄，镜头与文化墙保持垂直，整面文化墙完整出现在画面中，比例端正。所有文字为清晰可读的简体中文，内容真实可落地施工。文化墙正面完全展示。`;
+
+          prompts.push(prompt);
+        }
+
+        return prompts;
+      },
+
+      render() {
+        const wrap = document.getElementById('resultWrap');
+        wrap.innerHTML = '';
+
+        const header = document.createElement('div');
+        header.className = 'result-header';
+        header.innerHTML = `
+          <div class="result-title">
+            生成结果
+            <span class="result-count">${this.prompts.length} 组提示词</span>
+          </div>
+        `;
+        wrap.appendChild(header);
+
+        const grid = document.createElement('div');
+        grid.className = 'result-grid';
+
+        this.prompts.forEach((prompt, idx) => {
+          const item = document.createElement('div');
+          item.className = 'result-item';
+          item.dataset.index = idx;
+
+          item.innerHTML = `
+            <div class="result-number">
+              提示词 ${idx + 1}
+            </div>
+            <div class="result-text">${this.escape(prompt)}</div>
+            <div class="result-actions">
+              <button class="btn-copy" onclick="app.copySingle(${idx})">复制</button>
+              <button class="btn-delete" onclick="app.delete(${idx})">删除</button>
+            </div>
+          `;
+
+          grid.appendChild(item);
+        });
+
+        wrap.appendChild(grid);
+
+        const batch = document.createElement('div');
+        batch.className = 'batch-actions';
+        batch.innerHTML = `
+          <button class="btn-batch" onclick="app.copyAll()">复制全部20组</button>
+          <button class="btn-batch" onclick="app.exportTxt()">导出为文本</button>
+          <button class="btn-batch" onclick="app.clearResults()">清空结果</button>
+        `;
+        wrap.appendChild(batch);
+      },
+
+      async copySingle(idx) {
+        const btns = document.querySelectorAll('.btn-copy');
+        const btn = btns[idx];
+        btn.disabled = true;
+        
+        const result = await copyManager.copy(this.prompts[idx]);
+        
+        if (result.success) {
+          btn.classList.add('copied');
+          btn.textContent = '已复制';
+          this.toast('✓ 复制成功');
+          
+          setTimeout(() => {
+            btn.classList.remove('copied');
+            btn.innerHTML = '复制';
+            btn.disabled = false;
+          }, 2000);
+        } else if (result.needsHelp) {
+          this.toast('✓ 文本已选中，按 Ctrl+C 复制', 'warning');
+          btn.innerHTML = '已选中';
+          btn.disabled = false;
+          
+          setTimeout(() => {
+            btn.innerHTML = '复制';
+          }, 3000);
+        } else {
+          this.toast('复制失败，请使用导出功能', 'error');
+          btn.disabled = false;
+        }
+      },
+
+      async copyAll() {
+        const text = this.prompts.map((p, i) => `【提示词${i + 1}】\n${p}`).join('\n\n');
+        const result = await copyManager.copy(text);
+        
+        if (result.success) {
+          this.toast('✓ 已复制全部20组提示词');
+        } else if (result.needsHelp) {
+          this.toast('✓ 文本已选中，按 Ctrl+C 复制全部', 'warning');
+        } else {
+          this.toast('复制失败，请使用导出功能', 'error');
+        }
+      },
+
+      exportTxt() {
+        const text = this.prompts.map((p, i) => `【提示词${i + 1}】\n${p}\n`).join('\n');
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `现代简约风格企业文化墙提示词_${Date.now()}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        this.toast('✓ 文件已下载');
+      },
+
+      delete(idx) {
+        this.prompts.splice(idx, 1);
+        this.render();
+        this.toast('已删除该提示词');
+      },
+
+      clearResults() {
+        if (confirm('确认要清空所有结果吗？')) {
+          this.prompts = [];
+          document.getElementById('resultWrap').innerHTML = '';
+          this.toast('已清空所有结果');
+        }
+      },
+
+      clear() {
+        document.getElementById('industryInput').value = '';
+        document.getElementById('themeInput').value = '';
+        document.getElementById('contentInput').value = '';
+        document.getElementById('charCount').textContent = '0';
+        document.getElementById('clearBtn').style.display = 'none';
+        this.prompts = [];
+        document.getElementById('resultWrap').innerHTML = '';
+      },
+
+      trim(id) {
+        return document.getElementById(id).value.trim().replace(/\s+/g, ' ');
+      },
+
+      escape(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      },
+
+      toast(msg, type = 'success') {
+        const toast = document.createElement('div');
+        toast.className = `toast ${type === 'error' ? 'error' : type === 'warning' ? 'warning' : ''}`;
+        toast.textContent = msg;
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+          toast.classList.add('hide');
+          setTimeout(() => document.body.removeChild(toast), 300);
+        }, 3000);
+      }
+    };
+
+    document.getElementById('contentInput').addEventListener('input', (e) => {
+      document.getElementById('charCount').textContent = e.target.value.length;
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.key === 'Enter') app.generate();
+    });
+  </script>
+</body>
+</html>
